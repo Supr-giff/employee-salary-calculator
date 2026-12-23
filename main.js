@@ -11,30 +11,77 @@ const OVERTIME_MULTIPLIER = 1.5;
 const TAX_RATE = 0.15;
 const INSURANCE_RATE = 0.05;
 
+const MAX_WEEKLY_HOURS = 84;
+const MIN_HOURLY_RATE = 14.90;
+
 // ============================
 // 02. Data structure
 // ============================
 const employee = {
+    id: 1,
     firstName: "Sponge",
     lastName: "Bob",
-    hourlyRate: 25,
+    department: "IT",
+    hourlyRate: 20,
     workedHours: 42
 };
 
 // ============================
-// 03. Input validation
+// 03. Custom error class
 // ============================
-function validateInput(hourlyRate, workedHours) {
-    if (!Number.isFinite(hourlyRate) || !Number.isFinite(workedHours)) {
-        throw new TypeError("Input must be a finite number.");
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = "ValidationError";
     }
-    if ( hourlyRate < 0 || workedHours < 0 ) {
-        throw new RangeError("Input cannot be negative.");
+}
+
+const error = new ValidationError("Invalid working hours.");
+
+// ============================
+// 04. Input validation
+// ============================
+
+function validateEmployee(employee) {
+    if ( employee === null || typeof employee !== "object" || Array.isArray(employee) ) {
+        throw new ValidationError(`Employee must be a valid object. Received ${employee}`);
+    }
+    if ( !Number.isInteger(employee.id) ) {
+        throw new ValidationError(`Employee ID must be an integer.`);
+    }
+    if ( employee.id <= 0 ) {
+        throw new ValidationError(`Employee ID must be positive.`);
+    }
+    validateString(employee.firstName, "First name");
+    validateString(employee.lastName, "Last name");
+    validateString(employee.department, "Department");
+
+    // Hourly validation
+    if ( !Number.isFinite(employee.hourlyRate)) {
+        throw new ValidationError(`Hourly rate must be a finite number. Received ${employee.hourlyRate}`);
+    }
+    if (employee.hourlyRate < MIN_HOURLY_RATE ) {
+        throw new ValidationError(`Hourly rate must be at least €${MIN_HOURLY_RATE.toFixed(2)}. Received ${employee.hourlyRate}`);
+    }
+
+    // working hours validation
+    if ( !Number.isFinite(employee.workedHours) ) {
+        throw new ValidationError(`Worked hours must be a finite number. Received ${employee.workedHours}`);
+    }
+    if ( employee.workedHours < 0 || employee.workedHours > MAX_WEEKLY_HOURS ) {
+        throw new ValidationError(`Worked hours must be between 0 and ${MAX_WEEKLY_HOURS}. Received ${employee.workedHours}`);
+    }
+}
+
+// Reusable string validation
+function validateString(value, fieldName) {
+    if ( typeof value !== "string" || value.trim() === "" ) {
+        throw new ValidationError(`${fieldName} must be a non-empty string.`);
     }
 }
 
 // ============================
-// 04. Calculation functions
+// 05. Calculation functions
 // ============================
 
 // calculate regular pay
@@ -77,11 +124,11 @@ function calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction) {
 }
 
 // ============================
-// 05. Salary calculation function, all in one and return the object
+// 06. Main function, calculation all in one and return the object
 // ============================
 function calculateSalary(employee) {
-    // validate input check
-    validateInput(employee.hourlyRate, employee.workedHours);
+    // validate input check;
+    validateEmployee(employee);
 
     const salaryDetails = {
         regularPay: 0,
@@ -130,13 +177,13 @@ function calculateSalary(employee) {
     return salaryDetails;
 }
 // ============================
-// 06. Display function/ presentation
+// 07. Display function/ presentation
 // ============================
 function displaySalaryBreakdown(employee, salaryDetails) {
     console.log(
         `
         ========================================
-                EMPLOYEE SALARY REPORT
+              WEEKLY EMPLOYEE SALARY REPORT
         ========================================
         Employee Name: ${employee.firstName} ${employee.lastName}
         Hourly Rate: ${employee.hourlyRate.toFixed(2)}
@@ -157,5 +204,13 @@ function displaySalaryBreakdown(employee, salaryDetails) {
     `);
 }
 
-const salaryDetails = calculateSalary(employee);
-displaySalaryBreakdown(employee, salaryDetails);
+try {
+    const salaryDetails = calculateSalary(employee);
+    displaySalaryBreakdown(employee, salaryDetails);
+} catch (error) {
+    if ( error instanceof ValidationError ) {
+        console.error(`${error.name}: ${error.message}`);
+    } else {
+        throw error;
+    }
+}
