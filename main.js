@@ -1,6 +1,6 @@
 /*
 * Project: Employee salary calculator
-* Version: 1.0
+* Version: 1.1
 */
 
 // ============================
@@ -21,15 +21,6 @@ const employee = {
     workedHours: 42
 };
 
-const salaryDetails = {
-    regularPay: 0,
-    overtimePay: 0, // overtimePayRate = 1.5
-    grossSalary: 0,
-    taxDeduction: 0,
-    insuranceDeduction: 0,
-    netSalary: 0
-};
-
 // ============================
 // 03. Input validation
 // ============================
@@ -48,7 +39,6 @@ function validateInput(hourlyRate, workedHours) {
 
 // calculate regular pay
 function calculateRegularPay(hourlyRate, workedHours) {
-    validateInput(hourlyRate, workedHours);
     if ( workedHours > STANDARD_HOURS ) {
         return hourlyRate * STANDARD_HOURS;
     }
@@ -58,7 +48,6 @@ function calculateRegularPay(hourlyRate, workedHours) {
 
 // calculate overtime pay
 function calculateOvertimePay(hourlyRate, workedHours) {
-    validateInput(hourlyRate, workedHours);
     if ( workedHours > STANDARD_HOURS ) {
         const overtimeHours = workedHours - STANDARD_HOURS;
         return OVERTIME_MULTIPLIER * hourlyRate * overtimeHours;
@@ -87,15 +76,61 @@ function calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction) {
     return grossSalary - (taxDeduction + insuranceDeduction);
 }
 
-// calculate display salary break down
-/*
-function displaySalaryBreakdown(employeeName, hourlyRate, workedHours, regularPay, overtimePay, grossSalary, taxDeduction, insuranceDeduction, netSalary) {
-
-}
-*/
-
 // ============================
-// 05. Display function/ presentation
+// 05. Salary calculation function, all in one and return the object
+// ============================
+function calculateSalary(employee) {
+    // validate input check
+    validateInput(employee.hourlyRate, employee.workedHours);
+
+    const salaryDetails = {
+        regularPay: 0,
+        overtimePay: 0, // overtimePayRate = 1.5
+        grossSalary: 0,
+        taxDeduction: 0,
+        insuranceDeduction: 0,
+        netSalary: 0
+    };
+
+    // Regular pay
+    salaryDetails.regularPay = calculateRegularPay(
+        employee.hourlyRate,
+        employee.workedHours
+    );
+
+    // Overtime pay
+    salaryDetails.overtimePay = calculateOvertimePay(
+        employee.hourlyRate,
+        employee.workedHours
+    );
+
+    // Gross salary
+    salaryDetails.grossSalary = calculateGrossSalary(
+        salaryDetails.regularPay,
+        salaryDetails.overtimePay
+    );
+
+    // Tax calculation
+    salaryDetails.taxDeduction = calculateTax(
+        salaryDetails.grossSalary
+    );
+
+    // Insurance calculation
+    salaryDetails.insuranceDeduction = calculateInsurance(
+        salaryDetails.grossSalary
+    );
+
+    // calculate net salary
+    salaryDetails.netSalary = calculateNetSalary(
+        salaryDetails.grossSalary,
+        salaryDetails.taxDeduction,
+        salaryDetails.insuranceDeduction
+    );
+
+    return salaryDetails;
+}
+// ============================
+// 06. Display function/ presentation
 // ============================
 function displaySalaryBreakdown(employee, salaryDetails) {
     console.log(
@@ -122,48 +157,5 @@ function displaySalaryBreakdown(employee, salaryDetails) {
     `);
 }
 
-// ============================
-// 06. Program execution
-// ============================
-
-// Regular pay
-salaryDetails.regularPay = calculateRegularPay(
-    employee.hourlyRate,
-    employee.workedHours
-);
-//console.log(`Regular pay: ${salaryDetails.regularPay}`);
-
-// test
-//validateInput(employee.hourlyRate, employee.workedHours);
-
-// Overtime pay
-salaryDetails.overtimePay = calculateOvertimePay(
-    employee.hourlyRate,
-    employee.workedHours
-);
-
-// Gross salary
-salaryDetails.grossSalary = calculateGrossSalary(
-    salaryDetails.regularPay,
-    salaryDetails.overtimePay
-);
-
-// Tax calculation
-salaryDetails.taxDeduction = calculateTax(
-    salaryDetails.grossSalary
-);
-
-// Insurance calculation
-salaryDetails.insuranceDeduction = calculateInsurance(
-    salaryDetails.grossSalary
-);
-
-// calculate net salary
-salaryDetails.netSalary = calculateNetSalary(
-    salaryDetails.grossSalary,
-    salaryDetails.taxDeduction,
-    salaryDetails.insuranceDeduction
-);
-
-// Display report
+const salaryDetails = calculateSalary(employee);
 displaySalaryBreakdown(employee, salaryDetails);
