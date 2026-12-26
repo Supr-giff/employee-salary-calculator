@@ -1,131 +1,20 @@
 /*
 * Project: Employee salary calculator
-* Version: 1.1
+* Version: 1.4
 */
+import { ValidationError } from "./errors.js";
+import { employee } from "./employeeInfo.js";
+import { validateEmployee } from "./validation.js";
 
-// ============================
-// 01. Configuration
-// ============================
-const STANDARD_HOURS = 40;
-const OVERTIME_MULTIPLIER = 1.5;
-const TAX_RATE = 0.15;
-const INSURANCE_RATE = 0.05;
+import { calculateRegularPay,
+    calculateOvertimePay,
+    calculateGrossSalary,
+    calculateTax,
+    calculateInsurance,
+    calculateNetSalary
+} from "./calculations.js";
 
-const MAX_WEEKLY_HOURS = 84;
-const MIN_HOURLY_RATE = 14.90;
 
-// ============================
-// 02. Data structure
-// ============================
-const employee = {
-    id: 1,
-    firstName: "Sponge",
-    lastName: "Bob",
-    department: "IT",
-    hourlyRate: 25,
-    workedHours: 84
-};
-
-// ============================
-// 03. Custom error class
-// ============================
-class ValidationError extends Error {
-    constructor(message) {
-        super(message);
-        this.name = "ValidationError";
-    }
-}
-
-const error = new ValidationError("Invalid working hours.");
-
-// ============================
-// 04. Input validation
-// ============================
-
-function validateEmployee(employee) {
-    if ( employee === null || typeof employee !== "object" || Array.isArray(employee) ) {
-        throw new ValidationError(`Employee must be a valid object. Received ${employee}`);
-    }
-    if ( !Number.isInteger(employee.id) ) {
-        throw new ValidationError(`Employee ID must be an integer.`);
-    }
-    if ( employee.id <= 0 ) {
-        throw new ValidationError(`Employee ID must be positive.`);
-    }
-    validateString(employee.firstName, "First name");
-    validateString(employee.lastName, "Last name");
-    validateString(employee.department, "Department");
-
-    // Hourly validation
-    if ( !Number.isFinite(employee.hourlyRate)) {
-        throw new ValidationError(`Hourly rate must be a finite number. Received ${employee.hourlyRate}`);
-    }
-    if (employee.hourlyRate < MIN_HOURLY_RATE ) {
-        throw new ValidationError(`Hourly rate must be at least €${MIN_HOURLY_RATE.toFixed(2)}. Received ${employee.hourlyRate}`);
-    }
-
-    // working hours validation
-    if ( !Number.isFinite(employee.workedHours) ) {
-        throw new ValidationError(`Worked hours must be a finite number. Received ${employee.workedHours}`);
-    }
-    if ( employee.workedHours < 0 || employee.workedHours > MAX_WEEKLY_HOURS ) {
-        throw new ValidationError(`Worked hours must be between 0 and ${MAX_WEEKLY_HOURS}. Received ${employee.workedHours}`);
-    }
-}
-
-// Reusable string validation
-function validateString(value, fieldName) {
-    if ( typeof value !== "string" || value.trim() === "" ) {
-        throw new ValidationError(`${fieldName} must be a non-empty string.`);
-    }
-}
-
-// ============================
-// 05. Calculation functions
-// ============================
-
-// calculate regular pay
-function calculateRegularPay(hourlyRate, workedHours) {
-    if ( workedHours > STANDARD_HOURS ) {
-        return hourlyRate * STANDARD_HOURS;
-    }
-    return hourlyRate * workedHours;
-}
-//console.log(`Regular pay: ${calculateRegularPay(25, 42)}`);
-
-// calculate overtime pay
-function calculateOvertimePay(hourlyRate, workedHours) {
-    if ( workedHours > STANDARD_HOURS ) {
-        const overtimeHours = workedHours - STANDARD_HOURS;
-        return OVERTIME_MULTIPLIER * hourlyRate * overtimeHours;
-    }
-    return 0;
-}
-//console.log(`Overtime pay: ${calculateOvertimePay(25, 42)}`);
-
-// calculate gross salary
-function calculateGrossSalary(regularPay, overtimePay) {
-    return regularPay + overtimePay;
-}
-
-// calculate tax
-function calculateTax(grossSalary) {
-    return grossSalary * TAX_RATE;
-}
-
-// calculate insurance
-function calculateInsurance(grossSalary) {
-    return grossSalary * INSURANCE_RATE;
-}
-
-// calculate net income
-function calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction) {
-    return grossSalary - (taxDeduction + insuranceDeduction);
-}
-
-// ============================
-// 06. Main function, calculation all in one and return the object
-// ============================
 function calculateSalary(employee) {
     // validate input check;
     validateEmployee(employee);
@@ -311,3 +200,22 @@ testGrossSalary();
 testTax();
 testInsurance();
 testNetSalary();
+
+function runTest(description, testFunction) {
+    console.log(`${description}`);
+
+    try {
+        testFunction();
+    } catch (error) {
+        console.log(error.name);
+        console.log(error.message);
+    }
+
+}
+
+function testUnexpectedError() {
+    throw new Error("Unexpected test failure.");
+}
+runTest("Testing regular pay....", testRegularPay);
+runTest("Unexpected error", testUnexpectedError);
+runTest("Testing Overtime pay....", testOverTimePay);
