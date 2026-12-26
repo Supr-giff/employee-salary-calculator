@@ -1,0 +1,22 @@
+{
+  "name": "employee-salary-calculator",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node tests/calculations.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Supr-giff/employee-salary-calculator.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Supr-giff/employee-salary-calculator/issues"
+  },
+  "homepage": "https://github.com/Supr-giff/employee-salary-calculator#readme"
+}
