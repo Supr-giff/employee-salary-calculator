@@ -17,5 +17,27 @@ export function runTest(description, testFunction) {
         console.log(error.name);
         console.log(error.message);
     }
+}
 
+export function assertThrows(description, callback, expectedError) {
+    try {
+        callback();
+        console.log(`FAIL: ${description}. Expected ${expectedError.name}`);
+    } catch( error ) {
+        if ( error instanceof expectedError ) {
+            console.log(`PASS: ${description}`);
+        } else {
+            throw error;
+        }
+    }
+}
+
+export function assertDoesNotThrow(description, callback) {
+    try {
+        callback();
+        console.log(`PASS: ${description}`);
+    } catch (error) {
+        console.log(`FAIL: ${description}`);
+        console.log(`${error.message}: ${error.message}`);
+    }
 }
