@@ -7,6 +7,7 @@ import { calculateRegularPay,
     calculateNetSalary
 } from "../calculations.js";
 
+// Unit test
 function testRegularPay() {
     // ARRANGE
     const hourlyRate = 25;
@@ -84,6 +85,57 @@ function testNetSalary() {
     assertEqual("Net salary pay", actual, expected);
 }
 
+// Boundary testing for Regular pay
+function testRegularPayBoundary() {
+    // ARRANGE
+    const hourlyRate = 25;
+    // Test below standard hours
+    assertEqual(
+        "Regular pay below standard hours",
+        calculateRegularPay(hourlyRate, 39.5),
+        987.50
+        );
+
+    // Test exactly at standard hours
+    assertEqual("Regular pay exactly at standard hours",
+        calculateRegularPay(hourlyRate, 40),
+        1000
+    );
+
+    // Test above standard hours
+    assertEqual(
+        "Regular pay above standard hours",
+        calculateRegularPay(hourlyRate, 40.5),
+        1000
+    );
+}
+
+// Boundary testing for Over time pay
+function testOvertimePayBoundary() {
+    // ARRANGE
+    const hourlyRate = 25;
+
+    // Test below standard
+    assertEqual(
+        "Overtime pay below standard hours",
+        calculateOvertimePay(hourlyRate, 39.5),
+        0
+    );
+
+    // Test exactly on regular hours
+    assertEqual(
+        "Overtime pay exactly at standard hours",
+        calculateOvertimePay(hourlyRate, 40),
+        0
+    );
+
+    // Test overtime pay
+    assertEqual(
+        "Overtime pay above standard hours",
+        calculateOvertimePay(hourlyRate, 40.5),
+        18.75
+    );
+}
 // display result
 testRegularPay();
 testOverTimePay();
@@ -91,10 +143,14 @@ testGrossSalary();
 testTax();
 testInsurance();
 testNetSalary();
-
+/*
 function testUnexpectedError() {
     throw new Error("Unexpected test failure.");
 }
+*/
 runTest("Testing regular pay....", testRegularPay);
-runTest("Unexpected error", testUnexpectedError);
+//runTest("Unexpected error", testUnexpectedError);
 runTest("Testing Overtime pay....", testOverTimePay);
+
+runTest("##### Regular pay boundary testing #####", testRegularPayBoundary);
+runTest("##### Overtime pay boundary testing #####", testOvertimePayBoundary);

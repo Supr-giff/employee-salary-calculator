@@ -4,5 +4,5 @@ export const employee = {
     lastName: "Bob",
     department: "IT",
     hourlyRate: 25,
-    workedHours: 84
+    workedHours: 40.5
 };
