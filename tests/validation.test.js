@@ -1,7 +1,7 @@
 import { validateEmployee } from "../validation.js";
 import { ValidationError } from "../errors.js";
 import { employee } from "../employeeInfo.js";
-import {assertThrows, runTest} from "./testUtils.js";
+import {assertThrows, assertDoesNotThrow, runTest} from "./testUtils.js";
 
 /* The spread operator (...) creates a shallow copy of
 the employee object's enumerable properties,
@@ -135,4 +135,124 @@ function testInvalidHourlyRateType() {
 runTest(
     "- Testing invalid hourly rate type",
     testInvalidHourlyRateType
+);
+
+// test assertDoesNotThrow() for minimum hourly rate
+function testMinimumHourlyRate() {
+    // ARRANGE
+    const validEmployeeHourlyRate = {
+        ...employee,
+        hourlyRate: 14.90
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept minimum hourly rate",
+        () => validateEmployee(validEmployeeHourlyRate)
+    );
+}
+
+runTest(
+    "- Testing minimum hourly rate ",
+    testMinimumHourlyRate
+);
+
+// test assertDoesNotThrow() above minimum hourly rate
+function testAboveMinimumHourlyRate() {
+    // ARRANGE
+    const validEmployeeHourlyRate = {
+        ...employee,
+        hourlyRate: 14.91
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept above minimum hourly rate",
+        () => validateEmployee(validEmployeeHourlyRate)
+    );
+}
+
+runTest(
+    "- Testing above minimum hourly rate",
+    testAboveMinimumHourlyRate
+);
+
+// test assertDoesNotThrow() minimum working hours
+function testMinimumWorkingHours() {
+    // ARRANGE
+    const validEmployeeWorkedHours = {
+        ...employee,
+        workedHours: 0
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept minimum working hours",
+        () => validateEmployee(validEmployeeWorkedHours)
+    );
+}
+
+runTest(
+    "- Testing minimum working hours",
+    testMinimumWorkingHours
+);
+
+// test assertDoesNotThrow() over working hours - over time
+function testBelowMaximumWorkingHours() {
+    // ARRANGE
+    const validEmployeeWorkedHours = {
+        ...employee,
+        workedHours: 83.5
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept below maximum working hours",
+        () => validateEmployee(validEmployeeWorkedHours)
+    );
+}
+
+runTest(
+    "- Testing below maximum working hours.",
+    testBelowMaximumWorkingHours
+);
+
+// test assertDoesNotThrow() over working hours - over time
+function testMaximumWorkingHours() {
+    // ARRANGE
+    const validEmployeeWorkedHours = {
+        ...employee,
+        workedHours: 84
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept maximum working hours",
+        () => validateEmployee(validEmployeeWorkedHours)
+    );
+}
+
+runTest(
+    "- Testing maximum working hours.",
+    testMaximumWorkingHours
+);
+
+// test assertDoesNotThrow() minimum employee id : 1
+function testMinimumEmployeeId() {
+    // ARRANGE
+    const validEmployeeId = {
+        ...employee,
+        id: 1
+    }
+
+    // ACT & ASSERT
+    assertDoesNotThrow(
+        "Accept minimum employee ID.",
+        () => validateEmployee(validEmployeeId)
+    );
+}
+
+runTest(
+    "- Testing minimum employee ID..",
+    testMinimumEmployeeId
 );

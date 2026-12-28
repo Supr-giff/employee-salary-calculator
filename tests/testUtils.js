@@ -31,3 +31,13 @@ export function assertThrows(description, callback, expectedError) {
         }
     }
 }
+
+export function assertDoesNotThrow(description, callback) {
+    try {
+        callback();
+        console.log(`PASS: ${description}`);
+    } catch (error) {
+        console.log(`FAIL: ${description}`);
+        console.log(`${error.message}: ${error.message}`);
+    }
+}
