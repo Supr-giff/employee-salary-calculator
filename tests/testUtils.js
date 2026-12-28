@@ -1,8 +1,18 @@
-export function assertEqual(testNameDescription, actual, expected ) {
+const testResults = {
+    total: 0,
+    passed: 0,
+    failed: 0
+};
+
+export function assertEqual(description, actual, expected ) {
+    testResults.total++;
+
     if ( actual === expected ) {
-        console.log(`PASS: ${testNameDescription}`);
+        testResults.passed++;
+        console.log(`✅ PASS: ${description}`);
     } else {
-        console.log(`FAIL: ${testNameDescription}`);
+        testResults.failed++;
+        console.log(`⛔ FAIL: ${description}`);
         console.log(`Expected: ${expected}`);
         console.log(`Actual: ${actual}`);
     }
@@ -20,12 +30,15 @@ export function runTest(description, testFunction) {
 }
 
 export function assertThrows(description, callback, expectedError) {
+    testResults.total++;
     try {
         callback();
-        console.log(`FAIL: ${description}. Expected ${expectedError.name}`);
+        testResults.failed++;
+        console.log(`⛔ FAIL: ${description}. Expected ${expectedError.name}`);
     } catch( error ) {
         if ( error instanceof expectedError ) {
-            console.log(`PASS: ${description}`);
+            testResults.passed++;
+            console.log(`✅ PASS: ${description}`);
         } else {
             throw error;
         }
@@ -33,11 +46,29 @@ export function assertThrows(description, callback, expectedError) {
 }
 
 export function assertDoesNotThrow(description, callback) {
+    testResults.total++;
     try {
         callback();
-        console.log(`PASS: ${description}`);
+        testResults.passed++;
+        console.log(`✅ PASS: ${description}`);
     } catch (error) {
-        console.log(`FAIL: ${description}`);
+        testResults.failed++;
+        console.log(`⛔ FAIL: ${description}`);
         console.log(`${error.message}: ${error.message}`);
+    }
+}
+
+export function displayTestSummary() {
+
+    console.log(`
+    =======================================
+                TEST SUMMARY
+    =======================================
+    Total assertion: ${testResults.total}
+    ✅ Passed: ${testResults.passed}
+    ⛔ Failed: ${testResults.failed}
+    `);
+    if ( testResults.failed > 0 ) {
+        process.exitCode = 1;
     }
 }
