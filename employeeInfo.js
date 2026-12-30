@@ -3,6 +3,6 @@ export const employee = {
     firstName: "Sponge",
     lastName: "Bob",
     department: "IT",
-    hourlyRate: 25,
-    workedHours: 40.5
+    hourlyRate: 15.50,
+    workedHours: 42.5
 };
