@@ -4,11 +4,11 @@ import { assertEqual, runTest } from "./testUtils.js";
 function testCalculateSalary() {
     // ARRANGE
     const testEmployee = {
-        id: 1,
-        firstName: "John",
-        lastName: "Cena",
-        department: "Finance",
-        hourlyRate: 25,
+        id: 2,
+        firstName: "Alice",
+        lastName: "Smith",
+        department: "IT",
+        hourlyRate: 19.95,
         workedHours: 42
     }
 
@@ -16,12 +16,12 @@ function testCalculateSalary() {
     const actual = calculateSalary(testEmployee);
 
     // ASSERT
-    assertEqual("Regular pay", actual.regularPay, 1000 );
-    assertEqual("Overtime pay", actual.overtimePay, 75);
-    assertEqual("Gross salary", actual.grossSalary, 1075);
-    assertEqual("Tax deduction", actual.taxDeduction, 161.25);
-    assertEqual("Insurance Deduction", actual.insuranceDeduction, 53.75);
-    assertEqual("Net salary", actual.netSalary, 860);
+    assertEqual("Regular pay", actual.regularPay, 798 );
+    assertEqual("Overtime pay", actual.overtimePay, 59.85);
+    assertEqual("Gross salary", actual.grossSalary, 857.85);
+    assertEqual("Tax deduction", actual.taxDeduction, 128.68);
+    assertEqual("Insurance Deduction", actual.insuranceDeduction, 42.89);
+    assertEqual("Net salary", actual.netSalary, 686.28);
 }
 
 runTest(

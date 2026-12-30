@@ -167,9 +167,6 @@ function testOvertimePayPrecision() {
 // Monetary Precision for tax deduction
 function testTaxDeductionPrecision() {
     // ARRANGE
-    const regularPay = 860;
-    const overTimePay = 0;
-    const TAX_RATE = 0.15;
     const grossSalary = 860;
     const expected= 129;
 
@@ -177,7 +174,20 @@ function testTaxDeductionPrecision() {
     const actual = calculateTax(grossSalary);
 
     // ASSERT
-    assertEqual("Tax deduction", actual, expected);
+    assertEqual("Tax deduction with fraction cents", actual, expected);
+}
+
+// Monetary Precision for insurance deduction
+function testInsuranceDeductionPrecision() {
+    // ARRANGE
+    const grossSalary = 840;
+    const expected = 42;
+
+    // ACT
+    const actual = calculateInsurance(grossSalary);
+
+    // ASSERT
+    assertEqual("Insurance deduction with fraction cents", actual, expected);
 }
 // display result
 testRegularPay();
@@ -201,3 +211,4 @@ runTest("##### Overtime pay boundary testing #####", testOvertimePayBoundary);
 runTest("🛑 Test Regular Pay Precision", testRegularPayPrecision);
 runTest("🛑 Test Overtime Pay Precision", testOvertimePayPrecision);
 runTest("🛑 Test Tax Deduction Precision", testTaxDeductionPrecision);
+runTest("🛑 Test Insurance Deduction Precision", testInsuranceDeductionPrecision);

@@ -38,28 +38,29 @@ export function calculateGrossSalary(regularPay, overtimePay) {
 
 // calculate tax deduction
 export function calculateTax(grossSalary) {
-    const grossSalaryInCents = toCents(grossSalary);
-    const taxDeductionInCents = grossSalaryInCents * TAX_RATE;
-    const roundedTaxRateInCents = Math.round(taxDeductionInCents);
-    return toEuros(roundedTaxRateInCents);
+    return calculateDeduction(grossSalary, TAX_RATE);
 }
 
 // calculate insurance deduction
 export function calculateInsurance(grossSalary) {
-    const grossSalaryInCents = toCents(grossSalary);
-    const insuranceDeductionInCents = grossSalaryInCents * INSURANCE_RATE;
-    const roundedInsuranceDeductionInCents = Math.round(insuranceDeductionInCents);
-    return toEuros(roundedInsuranceDeductionInCents);
+    return calculateDeduction(grossSalary, INSURANCE_RATE);
 }
-/*
+
 function calculateDeduction(grossSalary, rate) {
     const cents = toCents(grossSalary);
     const deduction = cents * rate;
     return toEuros(Math.round(deduction));
 }
-*/
 
 // calculate net income
 export function calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction) {
-    return grossSalary - (taxDeduction + insuranceDeduction);
+    const grossSalaryInCents = toCents(grossSalary);
+    const taxDeductionIncents = toCents(taxDeduction);
+    const insuranceDeductionIncents = toCents(insuranceDeduction);
+
+    const totalDeductionInCents = taxDeductionIncents + insuranceDeductionIncents;
+
+    const totalNetSalaryInCents = grossSalaryInCents - totalDeductionInCents;
+
+    return toEuros(Math.round(totalNetSalaryInCents));
 }
