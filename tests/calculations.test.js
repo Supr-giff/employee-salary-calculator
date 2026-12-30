@@ -136,6 +136,49 @@ function testOvertimePayBoundary() {
         18.75
     );
 }
+
+// Monetary Precision
+function testRegularPayPrecision() {
+    // ARRANGE
+    const hourlyRate = 19.95;
+    const workedHours = 3;
+    const expected =  59.85;
+
+    // ACT
+    const actual = calculateRegularPay(hourlyRate, workedHours);
+
+    // ASSERT
+    assertEqual("Regular pay", actual, expected);
+}
+
+// Monetary Precision for Overtime pay
+function testOvertimePayPrecision() {
+    // ARRANGE
+    const hourlyRate = 19.95;
+    const workedHours = 42;
+    const expected = 59.85
+    // ACT
+    const actual = calculateOvertimePay(hourlyRate, workedHours)
+
+    // ASSERT
+    assertEqual("Overtime pay", actual, expected);
+}
+
+// Monetary Precision for tax deduction
+function testTaxDeductionPrecision() {
+    // ARRANGE
+    const regularPay = 860;
+    const overTimePay = 0;
+    const TAX_RATE = 0.15;
+    const grossSalary = 860;
+    const expected= 129;
+
+    // ACT
+    const actual = calculateTax(grossSalary);
+
+    // ASSERT
+    assertEqual("Tax deduction", actual, expected);
+}
 // display result
 testRegularPay();
 testOverTimePay();
@@ -154,3 +197,7 @@ runTest("Testing Overtime pay....", testOverTimePay);
 
 runTest("##### Regular pay boundary testing #####", testRegularPayBoundary);
 runTest("##### Overtime pay boundary testing #####", testOvertimePayBoundary);
+
+runTest("🛑 Test Regular Pay Precision", testRegularPayPrecision);
+runTest("🛑 Test Overtime Pay Precision", testOvertimePayPrecision);
+runTest("🛑 Test Tax Deduction Precision", testTaxDeductionPrecision);

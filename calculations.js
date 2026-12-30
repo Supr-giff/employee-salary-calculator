@@ -3,38 +3,61 @@ import { STANDARD_HOURS,
     TAX_RATE,
     INSURANCE_RATE,
 } from "./config.js";
+import { toCents, toEuros } from "./money.js";
 
-// calculate regular pay
+// calculate regular pay with monetary conversion
 export function calculateRegularPay(hourlyRate, workedHours) {
-    if ( workedHours > STANDARD_HOURS ) {
-        return hourlyRate * STANDARD_HOURS;
-    }
-    return hourlyRate * workedHours;
+
+    const hourlyRateInCent = toCents(hourlyRate);
+    const regularHours = Math.min(workedHours, STANDARD_HOURS);
+    const regularPayInCents = hourlyRateInCent * regularHours;
+    const roundedPay = Math.round(regularPayInCents);
+
+    return toEuros(roundedPay);
 }
 
-// calculate overtime pay
 export function calculateOvertimePay(hourlyRate, workedHours) {
-    if ( workedHours > STANDARD_HOURS ) {
-        const overtimeHours = workedHours - STANDARD_HOURS;
-        return OVERTIME_MULTIPLIER * hourlyRate * overtimeHours;
-    }
-    return 0;
+
+    const hourlyRateInCents = toCents(hourlyRate);
+    const overtimeHours = Math.max(0, workedHours - STANDARD_HOURS);
+
+    const overtimePayIncents =  overtimeHours * hourlyRateInCents * OVERTIME_MULTIPLIER;
+
+    const roundedOvertimePay = Math.round(overtimePayIncents);
+
+    return toEuros(roundedOvertimePay);
 }
 
 // calculate gross salary
 export function calculateGrossSalary(regularPay, overtimePay) {
-    return regularPay + overtimePay;
+    const regularPayInCents = toCents(regularPay);
+    const overtimePayInCents = toCents(overtimePay);
+    const totalGrossSalaryInCents = regularPayInCents + overtimePayInCents;
+    return toEuros(totalGrossSalaryInCents);
 }
 
-// calculate tax
+// calculate tax deduction
 export function calculateTax(grossSalary) {
-    return grossSalary * TAX_RATE;
+    const grossSalaryInCents = toCents(grossSalary);
+    const taxDeductionInCents = grossSalaryInCents * TAX_RATE;
+    const roundedTaxRateInCents = Math.round(taxDeductionInCents);
+    return toEuros(roundedTaxRateInCents);
 }
 
-// calculate insurance
+// calculate insurance deduction
 export function calculateInsurance(grossSalary) {
-    return grossSalary * INSURANCE_RATE;
+    const grossSalaryInCents = toCents(grossSalary);
+    const insuranceDeductionInCents = grossSalaryInCents * INSURANCE_RATE;
+    const roundedInsuranceDeductionInCents = Math.round(insuranceDeductionInCents);
+    return toEuros(roundedInsuranceDeductionInCents);
 }
+/*
+function calculateDeduction(grossSalary, rate) {
+    const cents = toCents(grossSalary);
+    const deduction = cents * rate;
+    return toEuros(Math.round(deduction));
+}
+*/
 
 // calculate net income
 export function calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction) {
