@@ -1,5 +1,4 @@
 import { validateEmployee } from "../validation.js";
-import { ValidationError } from "../errors.js";
 import { employee } from "../employeeInfo.js";
 import { MIN_HOURLY_RATE, MAX_WEEKLY_HOURS} from "../config.js";
 import test from "node:test";
@@ -10,12 +9,15 @@ test("Rejects hourly rate below the minimum", () => {
     // ARRANGE
     const invalidEmployeeHourlyRate = {
         ...employee,
-        hourlyRate: MIN_HOURLY_RATE - 0.1
+        hourlyRate: MIN_HOURLY_RATE - 0.01
     }
     // ACT & ASSERT
     assert.throws(
         () => validateEmployee(invalidEmployeeHourlyRate),
-        ValidationError
+        {
+            name: "ValidationError",
+            message: /Hourly rate must be at least/
+        }
     );
 });
 
@@ -29,7 +31,10 @@ test("Rejects worked hours above the weekly maximum", () => {
     // ACT & ASSERT
     assert.throws(
         () => validateEmployee(invalidEmployeeWorkedHours),
-        ValidationError
+        {
+            name: "ValidationError",
+            message: /Worked hours must be/
+        }
     );
 });
 
@@ -37,15 +42,18 @@ test("Rejects worked hours above the weekly maximum", () => {
 test("Rejects negative worked hours", () => {
 
     // ARRANGE
-    const invalidEmployeeNegativeWorkedHours = {
+    const invalidEmployee = {
         ...employee,
         workedHours: -30
     }
 
     // ACT & ASSERT
     assert.throws(
-        () => validateEmployee(invalidEmployeeNegativeWorkedHours),
-        ValidationError
+        () => validateEmployee(invalidEmployee),
+        {
+            name: "ValidationError",
+            message: /Worked hours must be between/
+        }
     );
 });
 
@@ -60,7 +68,10 @@ test("Rejects non-integer employee ID", () => {
     // ACT & ASSERT
     assert.throws(
         () => validateEmployee(invalidEmployeeId),
-        ValidationError
+        {
+            name: "ValidationError",
+            message: /Employee ID must be an integer/
+        }
     );
 });
 
@@ -75,7 +86,10 @@ test("Rejects empty first name", () => {
     // ACT & ASSERT
     assert.throws(
         () => validateEmployee(invalidEmployeeFirstName),
-        ValidationError
+        {
+            name: "ValidationError",
+            message: /First name must be a non-empty string/
+        }
     );
 });
 
@@ -90,7 +104,10 @@ test("Rejects hourly rate provided as a string", () => {
     //ACT & ASSERT
     assert.throws(
         () => validateEmployee(invalidEmployeeHourlyRateType),
-        ValidationError
+        {
+            name: "ValidationError",
+            message: /Hourly rate must be a finite number/
+        }
     );
 });
 
