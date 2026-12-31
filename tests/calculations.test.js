@@ -1,4 +1,5 @@
-import { assertEqual, runTest } from "./testUtils.js";
+import test from "node:test";
+import assert from "node:assert/strict";
 import { calculateRegularPay,
     calculateOvertimePay,
     calculateGrossSalary,
@@ -8,7 +9,7 @@ import { calculateRegularPay,
 } from "../calculations.js";
 
 // Unit test
-function testRegularPay() {
+test("Regular pay test", ()=> {
     // ARRANGE
     const hourlyRate = 25;
     const workedHours = 40;
@@ -18,10 +19,10 @@ function testRegularPay() {
     const actual = calculateRegularPay(hourlyRate, workedHours);
 
     // ASSERT using function call
-    assertEqual("Regular pay for standard hours", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
-function testOverTimePay() {
+test("Overtime pay test", ()=> {
     const hourlyRate = 25;
     const workedHours = 42;
     const expected =  75;
@@ -30,10 +31,10 @@ function testOverTimePay() {
     const actual = calculateOvertimePay(hourlyRate, workedHours);
 
     // ASSERT using function call
-    assertEqual("Over time pay for standard hours", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
-function testGrossSalary() {
+test("Gross salary pay test", ()=> {
 
     // ARRANGE
     const regularPay = 1000;
@@ -44,10 +45,10 @@ function testGrossSalary() {
     const actual = calculateGrossSalary(regularPay, overTimePay);
 
     // ASSERT
-    assertEqual("Gross salary pay", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
-function testTax() {
+test("Tax deduction test", () => {
     // ARRANGE
     const grossSalary = 1075;
     const expected = 161.25;
@@ -56,10 +57,10 @@ function testTax() {
     const actual = calculateTax(grossSalary);
 
     // ASSERT
-    assertEqual("Tax deduction", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
-function testInsurance() {
+test("Insurance deduction test", ()=>  {
     // ARRANGE
     const grossSalary = 1075;
     const expected = 53.75;
@@ -68,10 +69,10 @@ function testInsurance() {
     const actual = calculateInsurance(grossSalary);
 
     // ASSERT
-    assertEqual("Insurance Deduction", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
-function testNetSalary() {
+test("Net salary pay test", ()=> {
     // ARRANGE
     const grossSalary = 1075;
     const taxDeduction = 161.25;
@@ -82,63 +83,58 @@ function testNetSalary() {
     const actual = calculateNetSalary(grossSalary, taxDeduction, insuranceDeduction);
 
     // ASSERT
-    assertEqual("Net salary pay", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
 // Boundary testing for Regular pay
-function testRegularPayBoundary() {
+test("##### Regular pay boundary testing #####", ()=> {
     // ARRANGE
     const hourlyRate = 25;
     // Test below standard hours
-    assertEqual(
-        "Regular pay below standard hours",
+    assert.strictEqual(
         calculateRegularPay(hourlyRate, 39.5),
         987.50
         );
 
     // Test exactly at standard hours
-    assertEqual("Regular pay exactly at standard hours",
+    assert.strictEqual(
         calculateRegularPay(hourlyRate, 40),
         1000
     );
 
     // Test above standard hours
-    assertEqual(
-        "Regular pay above standard hours",
+    assert.strictEqual(
         calculateRegularPay(hourlyRate, 40.5),
         1000
     );
-}
+});
 
 // Boundary testing for Over time pay
-function testOvertimePayBoundary() {
+test("##### Overtime pay boundaries(below, exactly, overtime STANDARD_HOUR) #####", ()=> {
     // ARRANGE
     const hourlyRate = 25;
 
     // Test below standard
-    assertEqual(
-        "Overtime pay below standard hours",
+    assert.strictEqual(
         calculateOvertimePay(hourlyRate, 39.5),
         0
     );
 
     // Test exactly on regular hours
-    assertEqual(
-        "Overtime pay exactly at standard hours",
+    assert.strictEqual(
         calculateOvertimePay(hourlyRate, 40),
         0
     );
 
     // Test overtime pay
-    assertEqual(
-        "Overtime pay above standard hours",
+    assert.strictEqual(
         calculateOvertimePay(hourlyRate, 40.5),
         18.75
     );
-}
+});
 
 // Monetary Precision
-function testRegularPayPrecision() {
+test("🎯 Test Regular Pay Precision", ()=>  {
     // ARRANGE
     const hourlyRate = 19.95;
     const workedHours = 3;
@@ -148,11 +144,11 @@ function testRegularPayPrecision() {
     const actual = calculateRegularPay(hourlyRate, workedHours);
 
     // ASSERT
-    assertEqual("Regular pay", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
 // Monetary Precision for Overtime pay
-function testOvertimePayPrecision() {
+test("🎯 Test Overtime precision", ()=>  {
     // ARRANGE
     const hourlyRate = 19.95;
     const workedHours = 42;
@@ -161,11 +157,11 @@ function testOvertimePayPrecision() {
     const actual = calculateOvertimePay(hourlyRate, workedHours)
 
     // ASSERT
-    assertEqual("Overtime pay", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
 // Monetary Precision for tax deduction
-function testTaxDeductionPrecision() {
+test("🎯 Tax deduction precision", () =>  {
     // ARRANGE
     const grossSalary = 860;
     const expected= 129;
@@ -174,11 +170,11 @@ function testTaxDeductionPrecision() {
     const actual = calculateTax(grossSalary);
 
     // ASSERT
-    assertEqual("Tax deduction with fraction cents", actual, expected);
-}
+    assert.strictEqual(actual, expected);
+});
 
 // Monetary Precision for insurance deduction
-function testInsuranceDeductionPrecision() {
+test("🎯 Insurance deduction precision", () => {
     // ARRANGE
     const grossSalary = 840;
     const expected = 42;
@@ -187,28 +183,5 @@ function testInsuranceDeductionPrecision() {
     const actual = calculateInsurance(grossSalary);
 
     // ASSERT
-    assertEqual("Insurance deduction with fraction cents", actual, expected);
-}
-// display result
-testRegularPay();
-testOverTimePay();
-testGrossSalary();
-testTax();
-testInsurance();
-testNetSalary();
-/*
-function testUnexpectedError() {
-    throw new Error("Unexpected test failure.");
-}
-*/
-runTest("Testing regular pay....", testRegularPay);
-//runTest("Unexpected error", testUnexpectedError);
-runTest("Testing Overtime pay....", testOverTimePay);
-
-runTest("##### Regular pay boundary testing #####", testRegularPayBoundary);
-runTest("##### Overtime pay boundary testing #####", testOvertimePayBoundary);
-
-runTest("🛑 Test Regular Pay Precision", testRegularPayPrecision);
-runTest("🛑 Test Overtime Pay Precision", testOvertimePayPrecision);
-runTest("🛑 Test Tax Deduction Precision", testTaxDeductionPrecision);
-runTest("🛑 Test Insurance Deduction Precision", testInsuranceDeductionPrecision);
+    assert.strictEqual(actual, expected);
+});
