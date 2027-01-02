@@ -1,6 +1,37 @@
 import { calculateSalary } from "../salaryService.js";
-import { assertEqual, runTest } from "./testUtils.js";
+import { describe, it } from "node:test";
+import assert from "node:assert/strict";
 
+describe("Salary service", () => {
+
+    it("Calculates the complete salary breakdown for a valid employee", () => {
+        // ARRANGE
+        const employee = {
+          id: 1,
+          firstName: "John",
+          lastName: "Legend",
+          department: "Engineering",
+          hourlyRate: 20,
+          workedHours: 42
+        };
+        const expected = {
+            regularPay: 800,
+            overtimePay: 60,
+            grossSalary: 860,
+            taxDeduction: 129,
+            insuranceDeduction: 43,
+            netSalary: 688
+        };
+
+        // ACT
+        const actual = calculateSalary(employee);
+
+        // ASSERT
+        assert.deepStrictEqual(actual, expected);
+    });
+});
+
+/*
 function testCalculateSalary() {
     // ARRANGE
     const testEmployee = {
@@ -28,3 +59,5 @@ runTest(
     "🤖 Integration test:",
     testCalculateSalary
 );
+
+ */

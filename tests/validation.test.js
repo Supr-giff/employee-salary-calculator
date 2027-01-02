@@ -33,7 +33,7 @@ test("Rejects worked hours above the weekly maximum", () => {
         () => validateEmployee(invalidEmployeeWorkedHours),
         {
             name: "ValidationError",
-            message: /Worked hours must be/
+            message: /Worked hours must be between/
         }
     );
 });
@@ -195,6 +195,12 @@ test("Accepts the minimum positive employee ID", () => {
     );
 });
 
+test("Accepts a valid employee object", () => {
+   assert.doesNotThrow(
+       () => validateEmployee(employee)
+   );
+});
+
 const invalidEmployeeCases = [
     { description: "Rejects null employee" , input: null },
     { description: "Rejects employee provided as a string", input: "Alex"},
@@ -209,6 +215,71 @@ for ( const testCase of invalidEmployeeCases ) {
             {
                 name: "ValidationError",
                 message: /Employee must be a valid object/
+            }
+        );
+    });
+}
+// Invalid employee field test cases
+const invalidEmployeeFieldCases = [
+    {
+        description: "Rejects negative employee ID",
+        field: "id",
+        value: -1,
+        message: /Employee ID must be positive/
+    },
+    {
+        description: "Rejects zero employee ID",
+        field: "id",
+        value: 0,
+        message: /Employee ID must be positive/
+    },
+    {
+        description: "Rejects whitespace-only last name",
+        field: "lastName",
+        value: "   ",
+        message: /Last name must be a non-empty string/
+    },
+    {
+        description: "Rejects non-string department",
+        field: "department",
+        value: 123,
+        message: /Department must be a non-empty string/
+    },
+    {
+        description: "Rejects infinite hourly rate",
+        field: "hourlyRate",
+        value: Infinity,
+        message: /Hourly rate must be a finite number/
+    },
+    {
+        description: "Rejects NaN worked hours",
+        field: "workedHours",
+        value: NaN,
+        message: /Worked hours must be a finite number/
+    },
+    {
+        description: "Rejects undefined worked hours",
+        field: "workedHours",
+        value: undefined,
+        message: /Worked hours must be a finite number/
+    }
+];
+
+// Register parameterized tests
+for (const testCase of invalidEmployeeFieldCases) {
+    test(testCase.description, () => {
+        // ARRANGE
+        const invalidEmployee = {
+            ...employee,
+            [testCase.field]: testCase.value
+        };
+
+        // ACT & ASSERT
+        assert.throws(
+            () => validateEmployee(invalidEmployee),
+            {
+                name: "ValidationError",
+                message: testCase.message
             }
         );
     });
