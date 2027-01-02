@@ -194,3 +194,22 @@ test("Accepts the minimum positive employee ID", () => {
         () => validateEmployee(validEmployeeId)
     );
 });
+
+const invalidEmployeeCases = [
+    { description: "Rejects null employee" , input: null },
+    { description: "Rejects employee provided as a string", input: "Alex"},
+    { description: "Rejects employee provided as an array", input: [] },
+];
+
+for ( const testCase of invalidEmployeeCases ) {
+    test(testCase.description, () => {
+        // ACT & ASSERT
+        assert.throws(
+            () => validateEmployee(testCase.input),
+            {
+                name: "ValidationError",
+                message: /Employee must be a valid object/
+            }
+        );
+    });
+}

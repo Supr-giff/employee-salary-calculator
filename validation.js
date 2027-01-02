@@ -38,13 +38,3 @@ function validateString(value, fieldName) {
         throw new ValidationError(`${fieldName} must be a non-empty string.`);
     }
 }
-
-const invalidEmployeeCases = [
-    { description: "Rejects null employee" , input: null },
-    { description: "Rejects employee provided as a string", input: "Alex"},
-    { description: "Rejects employee provided as an array", input: [] },
-];
-for ( const testCase of invalidEmployeeCases ) {
-    tset(testCase.description);
-
-}
