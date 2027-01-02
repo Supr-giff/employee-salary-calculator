@@ -1,7 +1,6 @@
 import { toCents, toEuros } from "../money.js";
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { assertEqual, runTest }  from "./testUtils.js";
 
 describe("Money conversion", () => {
     it("Converts euros to cents", () => {

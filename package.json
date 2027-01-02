@@ -5,7 +5,13 @@
   "main": "main.js",
   "scripts": {
     "start": "node main.js",
-    "test": "node tests/runAllTests.js"
+    "test": "node tests/runAllTests.js",
+    "test:calculations": "node --test tests/calculations.test.js",
+    "test:validation": "node --test tests/validations.test.js",
+    "test:money": "node --test tests/money.test.js",
+    "test:service": "node --test tests/salaryService.test.js",
+    "test:watch": "node --test --watch",
+    "test:coverage": "node --test --experimental-test-coverage"
   },
   "repository": {
     "type": "git",
